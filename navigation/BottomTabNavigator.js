@@ -1,44 +1,41 @@
 import React, { useContext } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { Text, View } from 'react-native';
+import { Text } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
-import HomeScreen from '../screens/HomeScreen';
-import FitnessScreen from '../screens/FitnessScreen';
-import ProgressScreen from '../screens/ProgressScreen';
-import ProfileScreen from '../screens/ProfileScreen';
+import DashboardScreen from '../screens/DashboardScreen'; // ← replace with your actual file
+import WellnessScreen from '../screens/WellnessScreen';     // ← e.g. fitness, mental health
+import WorkToolsScreen from '../screens/WorkToolsScreen';   // ← e.g. HR tools, docs
+import AssessmentsScreen from '../screens/AssessmentsScreen';
+import SupportScreen from '../screens/SupportScreen';       // ← chatbot or contact/help
+import ChatBotScreen from '../screens/ChatBotScreen'; // ← chatbot or contact/help
 import HeaderMenu from '../components/HeaderMenu';
 import { AuthContext } from '../context/AuthContext';
-import AssessmentsScreen from '../screens/AssessmentsScreen';
-//import ProfileScreen from '../screens/ProfileScreen'; // Keep for header menu navigation
-import { useNavigation } from '@react-navigation/native'; // Required for header menu navigation
-import MentalQuestionnaireScreen from '../screens/MentalQuestionnaireScreen';
-import PhysicalQuestionnaireScreen from '../screens/PhysicalQuestionnaireScreen';
-import FinancialQuestionnaireScreen from '../screens/FinancialQuestionnaireScreen';
-import WorkoutPlansScreen from "../screens/WorkoutPlansScreen";
+import HomeScreen from '../screens/HomeScreen';
+import FitnessScreen from '../screens/FitnessScreen';
 
 const Tab = createBottomTabNavigator();
 
 export default function BottomTabNavigator() {
   const { signOut } = useContext(AuthContext);
-  const navigation = useNavigation(); // ✅ Add navigation hook
+  const navigation = useNavigation();
+
   const BrandTitle = () => (
     <Text style={{ color: '#fff', fontWeight: 'bold', fontSize: 18, marginLeft: 10 }}>
-      WHEALTH
+      SERENITY
     </Text>
   );
 
   const screenOptions = ({ route }) => ({
     tabBarIcon: ({ color, size }) => {
-    const icons = {
-  Home: 'home-outline',
-  Data: 'analytics-outline', // Use 'fitness-outline' if barbell doesn't exist
-  Progress: 'stats-chart-outline',
-  Assessments: 'clipboard-outline',
-  Workout: 'body-outline', // or 'walk-outline', 'bicycle-outline'
-};
-
-
+      const icons = {
+        Dashboard: 'grid-outline',
+        Health: 'heart-circle-outline',
+        WorkTools: 'briefcase-outline',
+        Assessments: 'clipboard-outline',
+        Chatbot: 'chatbubbles-outline',
+      };
       return <Ionicons name={icons[route.name]} size={size} color={color} />;
     },
     headerStyle: {
@@ -47,12 +44,11 @@ export default function BottomTabNavigator() {
     headerTintColor: '#fff',
     headerTitle: () => <BrandTitle />,
     headerRight: () => (
-  <HeaderMenu
-    logout={signOut}
-    onSettings={() => navigation.navigate('Profile')} // 👈 Navigate to Profile
-  />
-),
-
+      <HeaderMenu
+        logout={signOut}
+        onSettings={() => navigation.navigate('Profile')}
+      />
+    ),
     tabBarStyle: {
       backgroundColor: '#121212',
       borderTopColor: '#1E1E1E',
@@ -63,11 +59,10 @@ export default function BottomTabNavigator() {
 
   return (
     <Tab.Navigator screenOptions={screenOptions}>
-      <Tab.Screen name="Home" component={HomeScreen} />
-      <Tab.Screen name="Data" component={FitnessScreen} />
-      <Tab.Screen name="Progress" component={ProgressScreen} />
-      <Tab.Screen name="Workout" component={WorkoutPlansScreen} />
-	  <Tab.Screen name="Assessments" component={AssessmentsScreen} />
-	</Tab.Navigator>
+      <Tab.Screen name="Dashboard" component={AssessmentsScreen} />
+      <Tab.Screen name="Health" component={FitnessScreen} />
+      {/*<Tab.Screen name="WorkTools" component={WorkToolsScreen} />*/}
+      <Tab.Screen name="Chatbot" component={ChatBotScreen} />
+    </Tab.Navigator>
   );
 }

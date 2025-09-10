@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
+  SafeAreaView,
 } from 'react-native';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import {
@@ -41,45 +42,58 @@ const WorkoutPlansScreen = () => {
   }, []);
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.header}>Workout Plans</Text>
+   <SafeAreaView style={styles.safeArea}>
+  <ScrollView contentContainerStyle={styles.container}>
+    
+    {/* Back Button */}
+    <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+      <FontAwesomeIcon icon={faArrowRight} size={20} color="#1E90FF" style={{ transform: [{ rotate: '180deg' }] }} />
+      <Text style={styles.backButtonText}>Back</Text>
+    </TouchableOpacity>
+  
+        <Text style={styles.header}>Workout Plans</Text>
 
-      <TouchableOpacity
-        style={styles.historyButton}
-        onPress={() => navigation.navigate('WorkoutHistory')}
-      >
-        <Text style={styles.historyButtonText}>View Workout History</Text>
-      </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.historyButton}
+          onPress={() => navigation.navigate('WorkoutHistory')}
+        >
+          <Text style={styles.historyButtonText}>View Workout History</Text>
+        </TouchableOpacity>
 
-      {loading ? (
-        <ActivityIndicator size="large" color="#1E90FF" />
-      ) : (
-        plans.map((plan) => (
-          <TouchableOpacity
-            key={plan.id}
-            style={styles.card}
-            onPress={() => navigation.navigate('WorkoutDetail', { plan })}
-          >
-            <View style={styles.cardLeft}>
-              <FontAwesomeIcon
-                icon={iconMap[plan.icon] || faDumbbell}
-                size={28}
-                color="#1E90FF"
-              />
-              <View style={styles.textContainer}>
-                <Text style={styles.cardTitle}>{plan.title}</Text>
-                <Text style={styles.cardDesc}>{plan.description}</Text>
+        {loading ? (
+          <ActivityIndicator size="large" color="#1E90FF" />
+        ) : (
+          plans.map((plan) => (
+            <TouchableOpacity
+              key={plan.id}
+              style={styles.card}
+              onPress={() => navigation.navigate('WorkoutDetail', { plan })}
+            >
+              <View style={styles.cardLeft}>
+                <FontAwesomeIcon
+                  icon={iconMap[plan.icon] || faDumbbell}
+                  size={28}
+                  color="#1E90FF"
+                />
+                <View style={styles.textContainer}>
+                  <Text style={styles.cardTitle}>{plan.title}</Text>
+                  <Text style={styles.cardDesc}>{plan.description}</Text>
+                </View>
               </View>
-            </View>
-            <FontAwesomeIcon icon={faArrowRight} size={20} color="#888" />
-          </TouchableOpacity>
-        ))
-      )}
-    </ScrollView>
+              <FontAwesomeIcon icon={faArrowRight} size={20} color="#888" />
+            </TouchableOpacity>
+          ))
+        )}
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#121212',
+  },
   container: {
     padding: 20,
     backgroundColor: '#121212',
@@ -130,6 +144,18 @@ const styles = StyleSheet.create({
     fontSize: 14,
     marginTop: 2,
   },
+  backButton: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: 15,
+},
+backButtonText: {
+  color: '#1E90FF',
+  fontSize: 16,
+  marginLeft: 8,
+  fontWeight: '600',
+},
+
 });
 
 export default WorkoutPlansScreen;

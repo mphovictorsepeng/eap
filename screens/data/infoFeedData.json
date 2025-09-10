@@ -1,0 +1,56 @@
+{
+  "mental": [
+    {
+      "id": "1",
+      "title": "Managing Anxiety in Daily Life",
+      "author": "Dr. Jane Smith (Specialist)",
+      "date": "2025-07-18T10:30:00Z",
+      "content": "Anxiety can be overwhelming but there are simple techniques you can use to manage symptoms throughout your day...",
+      "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "4",
+      "title": "Mindfulness Practices for Beginners",
+      "author": "Sarah Lee (Specialist)",
+      "date": "2025-07-15T09:00:00Z",
+      "content": "Learn the basics of mindfulness and how it can improve your mental health daily.",
+      "image": null
+    }
+  ],
+  "physical": [
+    {
+      "id": "2",
+      "title": "Healthy Eating for Better Energy",
+      "author": "John Doe (Admin)",
+      "date": "2025-07-17T09:00:00Z",
+      "content": "Nutrition plays a crucial role in how you feel every day. Discover easy tips to improve your diet and boost your energy levels...",
+      "image": null
+    },
+    {
+      "id": "5",
+      "title": "Stretching and Flexibility Exercises",
+      "author": "Alex Johnson (Specialist)",
+      "date": "2025-07-14T12:00:00Z",
+      "content": "Incorporate these stretching exercises to improve your mobility and reduce injury risks.",
+      "image": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+    }
+  ],
+  "financial": [
+    {
+      "id": "3",
+      "title": "Understanding Financial Stress",
+      "author": "Sarah Lee (Specialist)",
+      "date": "2025-07-16T14:20:00Z",
+      "content": "Financial worries affect many people. Learn how budgeting and planning can reduce stress and create peace of mind...",
+      "image": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+    },
+    {
+      "id": "6",
+      "title": "Creating an Emergency Fund",
+      "author": "Michael Brown (Admin)",
+      "date": "2025-07-13T08:30:00Z",
+      "content": "Saving a portion of your income for unexpected expenses helps avoid debt and financial stress.",
+      "image": null
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "ios-healthkit-app",
+     "name": "Serenity EAP App",
     "slug": "ios-healthkit-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,7 +13,16 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+            "bundleIdentifier": "com.eap.serenity",
+            "infoPlist": {
+          "ITSAppUsesNonExemptEncryption": false,
+          "NSHealthShareUsageDescription": "This app uses HealthKit to read your health data.",
+          "NSHealthUpdateUsageDescription": "This app uses HealthKit to write health data.",
+          "NSPhotoLibraryUsageDescription": "This app uses the photo library to allow image sharing with support or to upload profile pictures."
+      
+      }
+
     },
     "android": {
       "adaptiveIcon": {
@@ -33,7 +42,8 @@
     },
     "plugins": [
       "expo-sqlite",
-      "expo-secure-store"
+      "expo-secure-store",
+      "react-native-health"
     ]
   }
 }

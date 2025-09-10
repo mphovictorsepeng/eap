@@ -1,9 +1,9 @@
 import axios from 'axios';
 import { saveToken, deleteToken } from '../storage/secureStorage';
 import { getToken } from '../storage/secureStorage'; // assuming you store token securely
+import { BASE_URL } from './constants';
 
 
-const BASE_URL = 'https://galatticacloud.co.za/fitness';
 
 export const setAuthToken = (token) => {
   if (token) {
@@ -18,9 +18,10 @@ export const loginUser = async (email, password) => {
     const res = await axios.post(`${BASE_URL}/login.php`, { email, password });
 
     if (res.data.success) {
-      const { token, user } = res.data;
-      await saveToken(token);
-      setAuthToken(token);
+      const { user } = res.data;
+      await saveToken(user.token);
+      setAuthToken(user.token);
+      const token=user.token;
       return { user, token };
     }
 

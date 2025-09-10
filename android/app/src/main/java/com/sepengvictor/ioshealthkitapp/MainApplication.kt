@@ -1,4 +1,4 @@
-package com.ioshealthkitapp
+package com.sepengvictor.ioshealthkitapp
 
 import android.app.Application
 import android.content.res.Configuration

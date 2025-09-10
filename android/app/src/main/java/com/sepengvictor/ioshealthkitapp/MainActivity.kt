@@ -1,4 +1,4 @@
-package com.ioshealthkitapp
+package com.sepengvictor.ioshealthkitapp
 
 import android.os.Build
 import android.os.Bundle

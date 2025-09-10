@@ -1,5 +1,14 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Image, Dimensions } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  Dimensions,
+  ActivityIndicator,
+} from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 
@@ -7,41 +16,52 @@ const windowWidth = Dimensions.get('window').width;
 
 export default function AssessmentsScreen() {
   const navigation = useNavigation();
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const handleCardClick = (route) => {
-    navigation.navigate(route);
+  useEffect(() => {
+    fetch('https://galatticacloud.co.za/gad7/get_categories.php') // Replace with your actual URL
+      .then((res) => res.json())
+      .then((data) => {
+        setCategories(data);
+      })
+      .catch((err) => console.error('Error fetching categories:', err))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleCardClick = (categoryType) => {
+    navigation.navigate('CategoryDetails', { category: categoryType });
   };
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <ActivityIndicator size="large" color="#1E90FF" style={{ marginTop: 50 }} />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
-      {/* Banner */}
-      
-
       <ScrollView contentContainerStyle={styles.cardsContainer}>
-        <AssessmentCard
-          icon="brain"
-          title="Mental Health"
-          description="Check in with your emotional and mental wellness."
-          image={{ uri: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80' }}
-          onPress={() => handleCardClick('MentalQuestionnaire')}
-        />
-        <AssessmentCard
-          icon="dumbbell"
-          title="Physical Health"
-          description="Assess your fitness and physical wellbeing."
-          image={{ uri: 'https://images.unsplash.com/photo-1605296867304-46d5465a13f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200' }}
-          onPress={() => handleCardClick('PhysicalQuestionnaire')}
-        />
-        <AssessmentCard
-          icon="money-bill-wave"
-          title="Financial Health"
-          description="Understand and improve your money mindset."
-          image={require('../assets/financial.jpg')}
-          onPress={() => handleCardClick('FinancialQuestionnaire')}
-        />
+        {categories.map((cat) => (
+          <AssessmentCard
+            key={cat.id}
+            icon={cat.icon}
+            title={cat.name}
+            description={cat.description}
+            image={{ uri: cat.image }}
+            onPress={() => handleCardClick(cat.name.toLowerCase())}
+          />
+        ))}
       </ScrollView>
 
-     
+      <TouchableOpacity
+        style={styles.floatingChatButton}
+        onPress={() => navigation.navigate('Chatbot')}
+      >
+        <FontAwesome5 name="comments" size={24} color="#fff" />
+      </TouchableOpacity>
     </View>
   );
 }
@@ -59,29 +79,10 @@ function AssessmentCard({ icon, title, description, image, onPress }) {
   );
 }
 
-function BottomNavItem({ icon, label, onPress }) {
-  return (
-    <TouchableOpacity onPress={onPress} style={styles.navItem}>
-      <FontAwesome5 name={icon} size={20} color="#1E90FF" />
-      <Text style={styles.navLabel}>{label}</Text>
-    </TouchableOpacity>
-  );
-}
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#121212',
-  },
-  banner: {
-    backgroundColor: '#1E90FF',
-    paddingVertical: 20,
-    alignItems: 'center',
-  },
-  bannerText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: 'bold',
   },
   cardsContainer: {
     padding: 16,
@@ -112,23 +113,14 @@ const styles = StyleSheet.create({
     color: '#aaa',
     marginTop: 4,
   },
-  bottomNav: {
+  floatingChatButton: {
     position: 'absolute',
-    bottom: 0,
-    width: '100%',
-    backgroundColor: '#1E1E1E',
-    borderTopColor: '#333',
-    borderTopWidth: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    paddingVertical: 10,
-  },
-  navItem: {
-    alignItems: 'center',
-  },
-  navLabel: {
-    fontSize: 12,
-    marginTop: 4,
-    color: '#fff',
+    bottom: 30,
+    right: 20,
+    backgroundColor: '#1E90FF',
+    padding: 16,
+    borderRadius: 32,
+    elevation: 6,
+    zIndex: 10,
   },
 });
